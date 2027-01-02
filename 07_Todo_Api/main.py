@@ -29,4 +29,25 @@ def get_todo(todo_id: int):
     for i in todos:
         if i.id == todo_id:
             return i
-    return{"error" : "data not found"}     
+    return{"error" : "data not found"} 
+
+# update Api (put)
+@app.put("/todos/{todo_id}")
+def update_todo(todo_id: int, updated_todo: Todo):
+    for index, i in enumerate(todos):
+        if i.id == todo_id:
+            todos[index] = updated_todo
+            return{
+                "message": "data updated",
+                "data": updated_todo
+            }
+    return{"error" : "data not found"}
+
+#delete Api (pop)
+@app.delete("/todos/{todo_id}")
+def delete_todo(todo_id : int):
+    for index , i in enumerate(todos):
+        if i.id == todo_id:
+            todos.pop(index)
+            return {"message":"data deleted"}
+    return{"error" : "data not found"}
